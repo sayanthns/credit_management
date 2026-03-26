@@ -1,0 +1,19 @@
+<p>Dear Team,</p>
+
+<p>This is an automated reminder for the following outstanding invoice:</p>
+
+<table>
+  <tr><td><strong>Customer</strong></td><td>{{ company_name }}</td></tr>
+  <tr><td><strong>Invoice Number</strong></td><td>{{ invoice_number }}</td></tr>
+  <tr><td><strong>Amount</strong></td><td>SAR {{ invoice_amount }}</td></tr>
+  <tr><td><strong>Invoice Date</strong></td><td>{{ invoice_date }}</td></tr>
+  <tr><td><strong>Due Date</strong></td><td>{{ due_date }}</td></tr>
+</table>
+
+{% if reminder_type == "7d_auto" %}
+<p>This invoice is 7 days old and is still open. Please follow up with the customer.</p>
+{% else %}
+<p>This is a manually scheduled reminder for this invoice.</p>
+{% endif %}
+
+<p>Please log into the admin panel to update the status or set a new reminder date.</p>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 15mm;
+  }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+  }
+  .header {
+    text-align: center;
+    border-bottom: 2px solid #1a56db;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+  .header h1 {
+    font-size: 18pt;
+    margin: 0 0 4px 0;
+    color: #1a56db;
+  }
+  .header .subtitle {
+    font-size: 10pt;
+    color: #666;
+  }
+  .ref-bar {
+    display: flex;
+    justify-content: space-between;
+    background: #f3f4f6;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 10pt;
+  }
+  .ref-bar strong {
+    color: #1a56db;
+  }
+  .section-title {
+    font-size: 12pt;
+    font-weight: 600;
+    color: #1a56db;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 4px;
+    margin: 20px 0 10px 0;
+  }
+  table.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+  }
+  table.info-table td {
+    padding: 4px 8px;
+    vertical-align: top;
+  }
+  table.info-table td.label {
+    width: 35%;
+    font-weight: 600;
+    color: #555;
+  }
+  table.info-table td.value {
+    width: 65%;
+  }
+  table.doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+  }
+  table.doc-table th {
+    background: #f3f4f6;
+    font-weight: 600;
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 2px solid #ddd;
+    font-size: 10pt;
+    color: #555;
+  }
+  table.doc-table td {
+    padding: 5px 8px;
+    border-bottom: 1px solid #eee;
+    font-size: 10pt;
+  }
+  .status-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 10pt;
+    font-weight: 600;
+  }
+  .status-Submitted { background: #dbeafe; color: #1e40af; }
+  .status-Under-Review { background: #fef3c7; color: #92400e; }
+  .status-Approved { background: #d1fae5; color: #065f46; }
+  .status-Rejected { background: #fee2e2; color: #991b1b; }
+  .status-Draft { background: #f3f4f6; color: #374151; }
+  .amount {
+    font-size: 14pt;
+    font-weight: 700;
+    color: #1a56db;
+  }
+  .footer {
+    margin-top: 40px;
+    border-top: 1px solid #ddd;
+    padding-top: 8px;
+    font-size: 8pt;
+    color: #999;
+    text-align: center;
+  }
+  .notes {
+    background: #f9fafb;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 10pt;
+    color: #555;
+    white-space: pre-wrap;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Credit Application</h1>
+  <div class="subtitle">Credit Management System</div>
+</div>
+
+<div class="ref-bar">
+  <span>Reference: <strong>{{ name }}</strong></span>
+  <span>Date: <strong>{{ submission_date }}</strong></span>
+  <span>Status: <span class="status-badge status-{{ status | replace(' ', '-') }}">{{ status }}</span></span>
+</div>
+
+<div class="section-title">Company Information</div>
+<table class="info-table">
+  <tr><td class="label">Company Name</td><td class="value">{{ company_name }}</td></tr>
+  <tr><td class="label">CR Number</td><td class="value">{{ cr_number }}</td></tr>
+  <tr><td class="label">VAT Number</td><td class="value">{{ vat_number }}</td></tr>
+  <tr><td class="label">Address</td><td class="value">{{ address_line1 }}, {{ city }}, {{ country }}</td></tr>
+</table>
+
+<div class="section-title">Contact Information</div>
+<table class="info-table">
+  <tr><td class="label">Contact Person</td><td class="value">{{ contact_name }}</td></tr>
+  <tr><td class="label">Phone</td><td class="value">{{ contact_phone }}</td></tr>
+  <tr><td class="label">Email</td><td class="value">{{ contact_email }}</td></tr>
+</table>
+
+<div class="section-title">Credit Request</div>
+<table class="info-table">
+  <tr>
+    <td class="label">Requested Credit Limit</td>
+    <td class="value"><span class="amount">SAR {{ "{:,.2f}".format(requested_credit_limit | float) }}</span></td>
+  </tr>
+  {% if approved_credit_limit %}
+  <tr>
+    <td class="label">Approved Credit Limit</td>
+    <td class="value"><span class="amount" style="color: #059669;">SAR {{ "{:,.2f}".format(approved_credit_limit | float) }}</span></td>
+  </tr>
+  {% endif %}
+</table>
+
+{% if additional_notes %}
+<div class="section-title">Additional Notes</div>
+<div class="notes">{{ additional_notes }}</div>
+{% endif %}
+
+{% if documents %}
+<div class="section-title">Uploaded Documents</div>
+<table class="doc-table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Document Type</th>
+      <th>Expiry Date</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for doc in documents %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ doc.document_type }}</td>
+      <td>{{ doc.expiry_date or "—" }}</td>
+      <td>{{ doc.expiry_status or "—" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<div class="footer">
+  Generated on {{ now }} — Credit Management System
+</div>
+
+</body>
+</html>

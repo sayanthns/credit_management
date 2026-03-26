@@ -1,0 +1,22 @@
+<p>Dear {{ customer.contact_name }},</p>
+
+<p>Your credit application (<strong>{{ application.name }}</strong>) has been updated.</p>
+
+<table>
+  <tr><td><strong>Company</strong></td><td>{{ application.company_name }}</td></tr>
+  <tr><td><strong>Application Date</strong></td><td>{{ application.submission_date }}</td></tr>
+  <tr><td><strong>New Status</strong></td><td><strong>{{ application.status }}</strong></td></tr>
+  {% if application.status == "Approved" %}
+  <tr><td><strong>Approved Credit Limit</strong></td><td>SAR {{ application.approved_credit_limit }}</td></tr>
+  {% endif %}
+</table>
+
+{% if application.status == "Approved" %}
+<p>Congratulations! Your credit application has been approved. You may now conduct business on credit up to your approved limit.</p>
+{% elif application.status == "Rejected" %}
+<p>We regret to inform you that your credit application has not been approved at this time. Please contact us for more information.</p>
+{% else %}
+<p>Your application is currently under review. We will notify you of any further updates.</p>
+{% endif %}
+
+<p>If you have any questions, please contact our team.</p>

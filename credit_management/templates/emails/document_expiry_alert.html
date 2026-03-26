@@ -1,0 +1,19 @@
+<p>Dear {{ recipient_name }},</p>
+
+<p>This is a reminder that the following document is expiring soon:</p>
+
+<table>
+  <tr><td><strong>Company</strong></td><td>{{ company_name }}</td></tr>
+  <tr><td><strong>Document Type</strong></td><td>{{ document_type }}</td></tr>
+  <tr><td><strong>Expiry Date</strong></td><td>{{ expiry_date }}</td></tr>
+  <tr><td><strong>Days Remaining</strong></td><td>{{ days_remaining }}</td></tr>
+  <tr><td><strong>Application Ref</strong></td><td>{{ application_name }}</td></tr>
+</table>
+
+{% if days_remaining <= 0 %}
+<p style="color:red;"><strong>This document has expired. Please renew and upload the updated document immediately.</strong></p>
+{% else %}
+<p>Please ensure the document is renewed before the expiry date.</p>
+{% endif %}
+
+<p>If you have already renewed this document, please upload the updated version through the customer portal.</p>
